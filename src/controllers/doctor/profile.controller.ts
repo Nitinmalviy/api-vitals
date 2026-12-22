@@ -7,17 +7,11 @@ import { Clinic } from '../../models/Clinic';
 import type { AuthRequest } from '../../types';
 import { BadRequestError, NotFoundError, UnauthorizedError } from '../../utils/AppError';
 import { uploadBase64ToS3, deleteFromS3 } from '../../services/s3Upload';
-import { signFields } from '../../services/presignedUrl';
+import { linkDoctorDocuments } from '../../services/doctorDocuments';
 import { sendEmail, infoEmailTemplate } from '../../services/email';
 import { createNotification } from '../../services/notification';
 import { logger } from '../../utils/logger';
 
-/** S3-key fields to sign with presigned URLs in doctor responses */
-const DOCTOR_URL_FIELDS = [
-  'degreeDetails.documentUrl',
-  'licenseDetails.documentUrl',
-  'photoUrl',
-];
 
 /* ─────────────────────────────────────────────
    GET /api/v1/doctor/profile
@@ -54,8 +48,7 @@ export const getProfile = async (req: AuthRequest, res: Response): Promise<void>
     createdAt: (doctor as { createdAt?: Date }).createdAt ?? null,
   };
 
-  // Sign S3-key fields with presigned URLs
-  await signFields(data, DOCTOR_URL_FIELDS);
+  linkDoctorDocuments(data, doctor._id);
 
   res.status(200).json({ success: true, data });
 };
@@ -127,7 +120,7 @@ export const updateProfile = async (req: AuthRequest, res: Response): Promise<vo
     licenseDetails: updated!.licenseDetails ?? null,
   };
 
-  await signFields(profileData, DOCTOR_URL_FIELDS);
+  linkDoctorDocuments(profileData, updated!._id);
 
   res.status(200).json({ success: true, message: 'Profile updated', data: profileData });
 };
@@ -257,7 +250,7 @@ export const updateKyc = async (req: AuthRequest, res: Response): Promise<void> 
     licenseDetails: updated!.licenseDetails ?? null,
   };
 
-  await signFields(kycData, DOCTOR_URL_FIELDS);
+  linkDoctorDocuments(kycData, updated!._id);
 
   res.status(200).json({
     success: true,
