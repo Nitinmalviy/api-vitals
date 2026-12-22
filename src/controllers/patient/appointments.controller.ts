@@ -177,7 +177,7 @@ export const cancelAppointment = async (req: AuthRequest, res: Response): Promis
     message: `Appointment for ${appointment.date} at ${appointment.timeSlot} was cancelled.`,
   });
 
-  // Paid bookings are refunded to the VidhyaCare wallet instantly. Unpaid ones
+  // Paid bookings are refunded to the VitalsCare wallet instantly. Unpaid ones
   // have nothing to refund — the old copy promised a refund either way.
   let refundedPaise = 0;
   let refundFailed = false;
@@ -191,9 +191,9 @@ export const cancelAppointment = async (req: AuthRequest, res: Response): Promis
   const amount = toRupees(refundedPaise);
   const paidAtClinic = appointment.paymentStatus === 'PAID' && !!appointment.paymentMethod?.startsWith('CLINIC_');
   const refundLine = refundFailed
-    ? 'Your refund is being processed and will reach your VidhyaCare wallet shortly.'
+    ? 'Your refund is being processed and will reach your VitalsCare wallet shortly.'
     : refundedPaise > 0
-      ? `₹${amount.toLocaleString('en-IN')} has been refunded to your VidhyaCare wallet.`
+      ? `₹${amount.toLocaleString('en-IN')} has been refunded to your VitalsCare wallet.`
       : paidAtClinic
         ? 'You paid at the clinic, so please settle the refund with the clinic.'
         : 'No payment was taken for this booking.';
@@ -216,7 +216,7 @@ export const cancelAppointment = async (req: AuthRequest, res: Response): Promis
         accent: 'amber',
         note: refundLine,
       });
-      await sendEmail({ to: patient.email, subject: 'Your VidhyaCare booking was cancelled', text: t.text, html: t.html });
+      await sendEmail({ to: patient.email, subject: 'Your VitalsCare booking was cancelled', text: t.text, html: t.html });
     }
   } catch (err) {
     logger.error({ err, appointmentId: String(appointment._id) }, 'Cancellation refund email/notification failed');
@@ -240,7 +240,7 @@ function buildAppointmentInvoicePdf(appointment: any, patientName: string): Prom
 
 
     // Header
-    doc.fontSize(24).fillColor('#2563EB').text('VidhyaCare', { align: 'right' });
+    doc.fontSize(24).fillColor('#2563EB').text('VitalsCare', { align: 'right' });
     doc.fontSize(10).fillColor('#666666').text(COMPANY.legalName, { align: 'right' });
     // Only a real, configured GSTIN — this used to print a sample number.
     if (COMPANY.gstin) doc.text(`GSTIN: ${COMPANY.gstin}`, { align: 'right' });
@@ -335,7 +335,7 @@ export const emailInvoice = async (req: AuthRequest, res: Response): Promise<voi
   });
   await sendEmail({
     to: patient.email,
-    subject: `VidhyaCare invoice ${invoiceNo}`,
+    subject: `VitalsCare invoice ${invoiceNo}`,
     text: t.text,
     html: t.html,
     attachments: [{ filename: `invoice-${appointment._id}.pdf`, content: pdf, contentType: 'application/pdf' }],

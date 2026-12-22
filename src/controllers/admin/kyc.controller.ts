@@ -1,14 +1,8 @@
 import type { Request, Response } from 'express';
 import { Doctor } from '../../models/Doctor';
 import { signFields, signFieldsArray } from '../../services/presignedUrl';
+import { linkDoctorDocuments } from '../../services/doctorDocuments';
 
-/** Fields on a Doctor object that may contain S3 keys */
-const DOCTOR_URL_FIELDS = [
-  'degreeDetails.documentUrl',
-  'licenseDetails.documentUrl',
-  'identityProofUrl',
-  'photoUrl',
-];
 
 /**
  * GET /api/v1/admin/kyc/pending
@@ -21,7 +15,8 @@ export const getPendingKYC = async (req: Request, res: Response): Promise<void> 
       .sort({ createdAt: -1 })
       .lean();
 
-    await signFieldsArray(doctors, DOCTOR_URL_FIELDS);
+    doctors.forEach((d) => linkDoctorDocuments(d, d._id));
+    await signFieldsArray(doctors, ['photoUrl']);
 
     res.status(200).json({ success: true, data: { doctors } });
   } catch (error) {
@@ -48,7 +43,8 @@ export const approveKYC = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    await signFields(doctor, DOCTOR_URL_FIELDS);
+    linkDoctorDocuments(doctor, doctor._id);
+    await signFields(doctor, ['photoUrl']);
     res.status(200).json({ success: true, message: 'KYC Approved successfully', data: { doctor } });
   } catch (error) {
     req.log.error(error, 'Error approving KYC');
@@ -73,7 +69,8 @@ export const rejectKYC = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    await signFields(doctor, DOCTOR_URL_FIELDS);
+    linkDoctorDocuments(doctor, doctor._id);
+    await signFields(doctor, ['photoUrl']);
     res.status(200).json({ success: true, message: 'KYC Rejected successfully', data: { doctor } });
   } catch (error) {
     req.log.error(error, 'Error rejecting KYC');

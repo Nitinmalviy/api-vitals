@@ -3,16 +3,10 @@ import { removeDoctorAccount } from '../../services/doctorRemoval';
 import { BadRequestError, NotFoundError } from '../../utils/AppError';
 import type { Request, Response } from 'express';
 import { Doctor, type DoctorKycStatus } from '../../models/Doctor';
-import { getPresignedUrl, signFieldsArray } from '../../services/presignedUrl';
+import { getPresignedUrl } from '../../services/presignedUrl';
+import { linkDoctorDocuments } from '../../services/doctorDocuments';
 
 const VALID_STATUSES: DoctorKycStatus[] = ['PENDING', 'APPROVED', 'REJECTED'];
-
-const DOCTOR_URL_FIELDS = [
-  'degreeDetails.documentUrl',
-  'licenseDetails.documentUrl',
-  'identityProofUrl',
-  'photoUrl',
-];
 
 export const getDoctors = async (req: Request, res: Response): Promise<void> => {
   const { status, page = '1', limit = '20' } = req.query;
@@ -29,7 +23,7 @@ export const getDoctors = async (req: Request, res: Response): Promise<void> => 
   const [doctors, total] = await Promise.all([
     Doctor.find(filter)
       .populate('clinicId', 'name photoUrl isVerified')
-      .select('name email phone specializations licenseDetails degreeDetails workType kycStatus adminRemarks createdAt')
+      .select('name email phone specializations licenseDetails degreeDetails identityProofUrl removedAt workType kycStatus adminRemarks createdAt')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limitNum)
@@ -38,7 +32,7 @@ export const getDoctors = async (req: Request, res: Response): Promise<void> => 
     Doctor.countDocuments(filter).exec(),
   ]);
 
-  await signFieldsArray(doctors, DOCTOR_URL_FIELDS);
+  doctors.forEach((d) => linkDoctorDocuments(d, d._id));
 
   for (const doc of doctors) {
     const clinic = (doc as any).clinicId;

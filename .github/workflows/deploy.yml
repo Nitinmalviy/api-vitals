@@ -1,0 +1,87 @@
+name: Build and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: api-vitals
+  SERVICE: api
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Test who can open doctor certificates
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: app:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start it and load a page
+        run: |
+          docker run -d --name app -p 5000:5000 -e MONGO_URI=mongodb://127.0.0.1:1/test -e JWT_SECRET=ci-only-ci-only-ci-only-ci-only-ci-only -e JWT_REFRESH_SECRET=ci-only-ci-only-ci-only-ci-only-ci-only app:ci
+          for path in /api/v1/health /; do
+            curl -fsS --retry 15 --retry-delay 2 --retry-all-errors -o /dev/null -w "$path %{http_code}\n" "http://localhost:5000$path" || { docker logs app; exit 1; }
+          done
+
+  deploy:
+    needs: build
+    # Skipped until the AWS server exists and AWS_ROLE_ARN is set on the repo.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - name: Push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          tags: ${{ steps.ecr.outputs.registry }}/${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+      - name: Deploy to server
+        env:
+          INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
+        run: |
+          id=$(aws ssm send-command --document-name vitals-deploy --instance-ids "$INSTANCE_ID" \
+            --parameters "service=$SERVICE,tag=$GITHUB_SHA" --query Command.CommandId --output text)
+          status=Pending
+          for _ in $(seq 1 90); do
+            sleep 5
+            status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) ;; *) break ;; esac
+          done
+          echo "Deploy status: $status"
+          # Server output stays in AWS: this log can be public and app logs may hold private data.
+          [ "$status" = Success ]

@@ -18,7 +18,7 @@ import { logger } from '../../utils/logger';
  * against the exact bytes Razorpay signed.
  *
  * Configure in the Razorpay dashboard → Webhooks:
- *   URL     https://api.vidhyacare.in/api/v1/webhooks/razorpay
+ *   URL     https://api.vitalscare.in/api/v1/webhooks/razorpay
  *   Secret  RAZORPAY_WEBHOOK_SECRET
  *   Events  subscription.authenticated, subscription.activated,
  *           subscription.charged, subscription.pending, subscription.halted,
@@ -147,7 +147,7 @@ export const handleRazorpayWebhook = async (req: Request, res: Response): Promis
       await notify(
         record.patientId.toString(),
         'Auto-pay failed',
-        'We could not collect your VidhyaCare membership payment. Please pay manually or set up auto-pay again to keep your plan.'
+        'We could not collect your VitalsCare membership payment. Please pay manually or set up auto-pay again to keep your plan.'
       );
     } else if (event === 'subscription.cancelled') {
       await notify(

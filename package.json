@@ -6,6 +6,7 @@
     "dev": "nodemon",
     "build": "tsc",
     "start": "node dist/server.js",
+    "test": "tsx --test test/doctorDocuments.test.ts",
     "lint": "eslint src --ext .ts",
     "format": "prettier --write src",
     "seed:admin": "tsx src/scripts/seed-admin.ts",

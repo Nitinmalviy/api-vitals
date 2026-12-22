@@ -120,7 +120,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
   const tpl = otpEmailTemplate({
     heading: 'Verify your email',
-    intro: `Hi ${String(name).trim()}, use the code below to verify your VidhyaCare account.`,
+    intro: `Hi ${String(name).trim()}, use the code below to verify your VitalsCare account.`,
     otp,
     expiresInMinutes: env.OTP_EXPIRES_IN_MINUTES,
   });
@@ -129,7 +129,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
   try {
     await sendEmail({
       to: normalizedEmail,
-      subject: 'Your VidhyaCare verification code',
+      subject: 'Your VitalsCare verification code',
       text: tpl.text,
       html: tpl.html,
     });
@@ -245,14 +245,14 @@ export const forgotPassword = async (req: Request, res: Response): Promise<void>
 
   const tpl = otpEmailTemplate({
     heading: 'Reset your password',
-    intro: 'Use the code below to reset your VidhyaCare password.',
+    intro: 'Use the code below to reset your VitalsCare password.',
     otp,
     expiresInMinutes: env.OTP_EXPIRES_IN_MINUTES,
   });
 
   await sendCodeEmail({
     to: patient.email,
-    subject: 'Your VidhyaCare password reset OTP',
+    subject: 'Your VitalsCare password reset OTP',
     text: tpl.text,
     html: tpl.html,
   });
@@ -345,7 +345,7 @@ export const authMethods = async (_req: Request, res: Response): Promise<void> =
   res.status(200).json({ success: true, data: { email: true, phoneOtp: smsEnabled() } });
 };
 
-const PHONE_SENT = 'If this number is linked to a VidhyaCare account, we have sent a code to it.';
+const PHONE_SENT = 'If this number is linked to a VitalsCare account, we have sent a code to it.';
 
 /* ─────────────────────────────────────────────
    POST /api/patient/auth/phone/request-otp  { phone }
