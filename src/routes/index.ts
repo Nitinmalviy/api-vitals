@@ -25,11 +25,13 @@ router.get('/api/v1/health', (_req, res) => {
 
 import paymentRouter from './payment.routes';
 import webhooksRouter from './webhooks.routes';
+import doctorDocumentsRouter from './doctorDocuments.routes';
 
 router.use('/api/v1/webhooks', webhooksRouter);
 router.use('/api/v1/admin', adminRouter);
 router.use('/api/v1/doctor', doctorRouter);
 router.use('/api/v1/patient', patientRouter);
 router.use('/api/v1/payments', paymentRouter);
+router.use('/api/v1/doctor-documents', doctorDocumentsRouter);
 
 export default router;
