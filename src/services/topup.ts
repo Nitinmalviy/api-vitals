@@ -60,7 +60,7 @@ export async function completeTopup(orderId: string, paymentId: string, signatur
         // it isn't mistaken for a second credit of today's top-up.
         message: lateNote(tx as { createdAt?: Date })
           ? `Your ₹${tx.amount.toLocaleString('en-IN')} payment started on ${lateNote(tx as { createdAt?: Date })} was confirmed and added to your wallet.`
-          : `₹${tx.amount.toLocaleString('en-IN')} was added to your VidhyaCare wallet.`,
+          : `₹${tx.amount.toLocaleString('en-IN')} was added to your VitalsCare wallet.`,
       });
     } catch (err) {
       logger.warn({ err }, 'Top-up notification failed');

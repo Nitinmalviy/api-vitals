@@ -20,7 +20,7 @@ import { BadRequestError, NotFoundError, ServiceUnavailableError, UnauthorizedEr
 
 /**
  * The patient wallet is closed-loop: money can be added and spent on
- * VidhyaCare, and refunds land back in it, but it cannot be cashed out.
+ * VitalsCare, and refunds land back in it, but it cannot be cashed out.
  */
 export const MIN_TOPUP = 10; // ₹
 export const MAX_TOPUP = 50_000; // ₹ per top-up

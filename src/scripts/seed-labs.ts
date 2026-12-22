@@ -1,5 +1,5 @@
 /**
- * Seed diagnostic labs around Indore (VidhyaCare's HQ city) so the
+ * Seed diagnostic labs around Indore (VitalsCare's HQ city) so the
  * "Labs near you" search has real, geolocated data to return.
  * Usage:  npm run seed:labs
  */
@@ -23,7 +23,7 @@ const COMMON_TESTS = [
 
 const LABS = [
   {
-    name: 'VidhyaCare Diagnostics — Musakhedi',
+    name: 'VitalsCare Diagnostics — Musakhedi',
     address: { line1: '311 Health Plaza, Alok Nagar, Musakhedi', city: 'Indore', state: 'Madhya Pradesh', zip: '452001' },
     coordinates: [75.8937, 22.6899] as [number, number],
     phone: '+917312500111',

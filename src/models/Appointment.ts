@@ -17,7 +17,7 @@ export type AppointmentSource = 'ONLINE' | 'OFFLINE';
 export const WALK_IN_SLOT = 'Walk-in';
 
 export interface IAppointment {
-  /** Missing for an offline booking of someone without a VidhyaCare account. */
+  /** Missing for an offline booking of someone without a VitalsCare account. */
   patientId?: Types.ObjectId;
   source: AppointmentSource;
   /** Who the offline booking is for (always set for OFFLINE). */

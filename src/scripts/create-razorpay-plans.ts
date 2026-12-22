@@ -26,13 +26,13 @@ async function run() {
       period: 'monthly',
       interval: 1,
       item: {
-        name: `VidhyaCare ${PLAN_NAMES[planId]} plan`,
+        name: `VitalsCare ${PLAN_NAMES[planId]} plan`,
         amount: PLAN_PRICES[planId] * 100, // paise
         currency: 'INR',
         description:
           planId === 'single'
-            ? 'Monthly VidhyaCare Single membership — Live-OPD, My Locker and more.'
-            : 'Monthly VidhyaCare Family membership — covers 5 people.',
+            ? 'Monthly VitalsCare Single membership — Live-OPD, My Locker and more.'
+            : 'Monthly VitalsCare Family membership — covers 5 people.',
       },
       notes: { appPlanId: planId },
     });

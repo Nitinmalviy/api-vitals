@@ -83,7 +83,7 @@ export const downloadPrescriptionPdf = async (req: AuthRequest, res: Response): 
   res.setHeader('Content-Disposition', `attachment; filename=prescription-${ref}.pdf`);
   pdf.pipe(res);
 
-  pdf.fontSize(22).fillColor('#2563EB').text('VidhyaCare', { align: 'right' });
+  pdf.fontSize(22).fillColor('#2563EB').text('VitalsCare', { align: 'right' });
   pdf.fontSize(10).fillColor('#56607A').text(`Prescription ${ref} · ${issued}`, { align: 'right' });
   pdf.moveDown(1.5);
 
@@ -108,6 +108,6 @@ export const downloadPrescriptionPdf = async (req: AuthRequest, res: Response): 
   }
 
   pdf.moveDown(3);
-  pdf.fontSize(9).fillColor('#56607A').text('Issued digitally through VidhyaCare. Verify at vidhyacare.in.', { align: 'center' });
+  pdf.fontSize(9).fillColor('#56607A').text('Issued digitally through VitalsCare. Verify at vitalscare.in.', { align: 'center' });
   pdf.end();
 };

@@ -44,7 +44,7 @@ export interface IPatient {
   address?: string;
   city?: string;
   pincode?: string;
-  /** How they heard about VidhyaCare (signup survey). */
+  /** How they heard about VitalsCare (signup survey). */
   referralSource?: PatientReferralSource;
   emergencyContact?: { name: string; phone: string };
   /** When the patient asked for deletion. Data stays intact during the grace period. */
