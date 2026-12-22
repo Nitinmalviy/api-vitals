@@ -23,8 +23,16 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          load: true
+          tags: app:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Start it and load a page
+        run: |
+          docker run -d --name app -p 5000:5000 -e MONGO_URI=mongodb://127.0.0.1:1/test -e JWT_SECRET=ci-only-ci-only-ci-only-ci-only-ci-only -e JWT_REFRESH_SECRET=ci-only-ci-only-ci-only-ci-only-ci-only app:ci
+          for path in /api/v1/health /; do
+            curl -fsS --retry 15 --retry-delay 2 --retry-all-errors -o /dev/null -w "$path %{http_code}\n" "http://localhost:5000$path" || { docker logs app; exit 1; }
+          done
 
   deploy:
     needs: build
