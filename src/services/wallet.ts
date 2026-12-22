@@ -312,7 +312,7 @@ export async function notifyAppointmentPaid(appointmentId: string): Promise<void
   const appt = await Appointment.findById(appointmentId).select('patientId doctorId date timeSlot amountPaid paymentMethod').lean();
   if (!appt?.amountPaid || !appt.patientId) return;
   const amount = `₹${toRupees(appt.amountPaid).toLocaleString('en-IN')}`;
-  const via = appt.paymentMethod === 'WALLET' ? 'from your VidhyaCare wallet' : 'via Razorpay';
+  const via = appt.paymentMethod === 'WALLET' ? 'from your VitalsCare wallet' : 'via Razorpay';
   await createNotification({
     userId: appt.patientId,
     role: 'patient',

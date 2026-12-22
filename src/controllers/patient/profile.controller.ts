@@ -219,7 +219,7 @@ export const sendPhoneVerifyOtp = async (req: AuthRequest, res: Response): Promi
 
   const owner = await Patient.findOne({ verifiedPhone: phone }).select('_id').lean();
   if (owner && String(owner._id) === req.user.id) throw new BadRequestError('This number is already verified');
-  if (owner) throw new ConflictError('This number is already linked to another VidhyaCare account');
+  if (owner) throw new ConflictError('This number is already linked to another VitalsCare account');
 
   await issuePhoneOtp(phone, 'VERIFY', req.user.id);
   res.status(200).json({ success: true, message: `Code sent to ${maskMobile(phone)}` });
@@ -241,7 +241,7 @@ export const verifyPhone = async (req: AuthRequest, res: Response): Promise<void
   } catch (err) {
     // Someone else verified the same number between our check and now.
     if (Number((err as { code?: unknown }).code) === 11000) {
-      throw new ConflictError('This number is already linked to another VidhyaCare account');
+      throw new ConflictError('This number is already linked to another VitalsCare account');
     }
     throw err;
   }

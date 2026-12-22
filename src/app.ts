@@ -20,6 +20,9 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(helmet({ contentSecurityPolicy: false }));
 const vercelAllowedOrigins = new Set([
   // Production custom domain
+  'https://vitalscare.in',
+  'https://www.vitalscare.in',
+  // Previous brand domain, still used by installed mobile apps
   'https://vidhyacare.in',
   'https://www.vidhyacare.in',
   // Vercel preview URLs
@@ -46,6 +49,7 @@ function isAllowedOrigin(origin: string): boolean {
   try {
     const { hostname } = new URL(origin);
     if (hostname.endsWith('.vercel.app')) return true;
+    if (hostname === 'vitalscare.in' || hostname.endsWith('.vitalscare.in')) return true;
     if (hostname === 'vidhyacare.in' || hostname.endsWith('.vidhyacare.in')) return true;
     if (PRIVATE_HOST_RE.test(hostname)) return true;
   } catch {

@@ -115,7 +115,7 @@ export function createPayout(params: {
       purpose: 'payout',
       queue_if_low_balance: true,
       reference_id: params.withdrawalId,
-      narration: 'VidhyaCare earnings',
+      narration: 'VitalsCare earnings',
     },
     params.withdrawalId
   );

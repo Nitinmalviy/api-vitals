@@ -45,7 +45,7 @@ async function viaTwilio(e164: string, otp: string) {
     body: new URLSearchParams({
       To: e164,
       From: env.TWILIO_PHONE_NUMBER!,
-      Body: `${otp} is your VidhyaCare verification code. It expires in ${env.OTP_EXPIRES_IN_MINUTES} minutes. Do not share it with anyone.`,
+      Body: `${otp} is your VitalsCare verification code. It expires in ${env.OTP_EXPIRES_IN_MINUTES} minutes. Do not share it with anyone.`,
     }),
     signal: AbortSignal.timeout(10_000),
   });

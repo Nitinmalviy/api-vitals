@@ -62,7 +62,7 @@ export async function removeDoctorAccount(doctorId: string, reason: string): Pro
         role: 'patient',
         type: 'GENERAL',
         title: 'Appointment cancelled',
-        message: `Your appointment on ${appt.date} at ${appt.timeSlot} was cancelled because the doctor is no longer available on VidhyaCare. Please book another doctor.`,
+        message: `Your appointment on ${appt.date} at ${appt.timeSlot} was cancelled because the doctor is no longer available on VitalsCare. Please book another doctor.`,
       }).catch(() => undefined);
     }
   }

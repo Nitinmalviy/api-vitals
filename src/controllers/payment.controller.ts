@@ -48,7 +48,7 @@ function buildSubscriptionReceiptPdf(t: ITransaction & { _id: unknown; createdAt
     const basePrice = (price / 1.18).toFixed(2);
 
     // Header
-    doc.fontSize(24).fillColor('#2563EB').text('VidhyaCare', { align: 'right' });
+    doc.fontSize(24).fillColor('#2563EB').text('VitalsCare', { align: 'right' });
     doc.fontSize(10).fillColor('#666666').text(COMPANY.legalName, { align: 'right' });
     if (COMPANY.gstin) doc.text(`GSTIN: ${COMPANY.gstin}`, { align: 'right' });
     doc.moveDown(2);

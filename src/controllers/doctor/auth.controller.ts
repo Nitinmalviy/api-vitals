@@ -162,14 +162,14 @@ export const register = async (req: Request, res: Response): Promise<void> => {
   // Send 6-digit verification OTP (don't fail registration if email hiccups)
   const tpl = otpEmailTemplate({
     heading: 'Verify your email',
-    intro: `Hi ${String(name).trim()}, use the code below to verify your VidhyaCare doctor account.`,
+    intro: `Hi ${String(name).trim()}, use the code below to verify your VitalsCare doctor account.`,
     otp,
     expiresInMinutes: env.OTP_EXPIRES_IN_MINUTES,
   });
   try {
     await sendEmail({
       to: doctor.email,
-      subject: 'Your VidhyaCare verification code',
+      subject: 'Your VitalsCare verification code',
       text: tpl.text,
       html: tpl.html,
     });
@@ -297,11 +297,11 @@ export const resendVerification = async (req: Request, res: Response): Promise<v
 
   const tpl = otpEmailTemplate({
     heading: 'Your new verification code',
-    intro: `Hi ${doctor.name}, here is a fresh code to verify your VidhyaCare doctor account.`,
+    intro: `Hi ${doctor.name}, here is a fresh code to verify your VitalsCare doctor account.`,
     otp,
     expiresInMinutes: env.OTP_EXPIRES_IN_MINUTES,
   });
-  await sendCodeEmail({ to: doctor.email, subject: 'Your VidhyaCare verification code', text: tpl.text, html: tpl.html });
+  await sendCodeEmail({ to: doctor.email, subject: 'Your VitalsCare verification code', text: tpl.text, html: tpl.html });
 
   res.status(200).json({ success: true, message: 'If the account exists, a new code was sent' });
 };
@@ -326,13 +326,13 @@ export const forgotPassword = async (req: Request, res: Response): Promise<void>
 
   const tpl = otpEmailTemplate({
     heading: 'Reset your password',
-    intro: `Hi ${doctor.name}, use the code below to reset your VidhyaCare doctor account password.`,
+    intro: `Hi ${doctor.name}, use the code below to reset your VitalsCare doctor account password.`,
     otp,
     expiresInMinutes: env.OTP_EXPIRES_IN_MINUTES,
   });
   await sendCodeEmail({
     to: doctor.email,
-    subject: 'Your VidhyaCare password reset code',
+    subject: 'Your VitalsCare password reset code',
     text: tpl.text,
     html: tpl.html,
   });

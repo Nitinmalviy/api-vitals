@@ -32,7 +32,7 @@ export async function afterStatusChange(appt: Appt): Promise<number> {
         role: 'patient',
         type: 'GENERAL',
         title: 'Appointment cancelled by doctor',
-        message: `Your appointment on ${appt.date} at ${appt.timeSlot} was cancelled. ₹${toRupees(refunded).toLocaleString('en-IN')} has been refunded to your VidhyaCare wallet.`,
+        message: `Your appointment on ${appt.date} at ${appt.timeSlot} was cancelled. ₹${toRupees(refunded).toLocaleString('en-IN')} has been refunded to your VitalsCare wallet.`,
       }).catch((err) => logger.warn({ err }, 'Doctor-cancel refund notification failed'));
     }
     return refunded;

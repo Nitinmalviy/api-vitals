@@ -65,13 +65,13 @@ export function otpEmailTemplate(opts: {
 }): { text: string; html: string } {
   const { heading, intro, otp, expiresInMinutes } = opts;
 
-  const text = `${heading}\n\n${intro}\n\nYour OTP: ${otp}\n\nThis code expires in ${expiresInMinutes} minutes.\n\nIf you did not request this, please ignore this email.\n\n— VidhyaCare`;
+  const text = `${heading}\n\n${intro}\n\nYour OTP: ${otp}\n\nThis code expires in ${expiresInMinutes} minutes.\n\nIf you did not request this, please ignore this email.\n\n— VitalsCare`;
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:32px;background:#f8fafc;border-radius:16px;">
     <div style="text-align:center;margin-bottom:24px;">
       <div style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:12px;background:#2563eb;color:#fff;font-size:24px;font-weight:800;">V</div>
-      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vidhya<span style="color:#2563eb;">Care</span></h1>
+      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vitals<span style="color:#2563eb;">Care</span></h1>
     </div>
     <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #e2e8f0;">
       <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a;">${heading}</h2>
@@ -82,7 +82,7 @@ export function otpEmailTemplate(opts: {
       <p style="margin:0;font-size:13px;color:#94a3b8;text-align:center;">This code expires in <strong>${expiresInMinutes} minutes</strong>.</p>
     </div>
     <p style="margin:24px 0 0;font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;">
-      If you did not request this, you can safely ignore this email.<br/>© ${new Date().getFullYear()} VidhyaCare
+      If you did not request this, you can safely ignore this email.<br/>© ${new Date().getFullYear()} VitalsCare
     </p>
   </div>`;
 
@@ -108,13 +108,13 @@ export function infoEmailTemplate(opts: {
   };
   const c = colors[accent];
 
-  const text = `${heading}\n\n${body}${note ? `\n\n${note}` : ''}\n\n— VidhyaCare`;
+  const text = `${heading}\n\n${body}${note ? `\n\n${note}` : ''}\n\n— VitalsCare`;
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:32px;background:#f8fafc;border-radius:16px;">
     <div style="text-align:center;margin-bottom:24px;">
       <div style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:12px;background:#2563eb;color:#fff;font-size:24px;font-weight:800;">V</div>
-      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vidhya<span style="color:#2563eb;">Care</span></h1>
+      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vitals<span style="color:#2563eb;">Care</span></h1>
     </div>
     <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #e2e8f0;border-top:4px solid ${c};">
       <h2 style="margin:0 0 12px;font-size:18px;color:#0f172a;">${heading}</h2>
@@ -122,7 +122,7 @@ export function infoEmailTemplate(opts: {
       ${note ? `<div style="margin-top:18px;padding:12px 16px;background:#f1f5f9;border-radius:10px;font-size:13px;color:#64748b;line-height:1.6;">${note}</div>` : ''}
     </div>
     <p style="margin:24px 0 0;font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;">
-      © ${new Date().getFullYear()} VidhyaCare
+      © ${new Date().getFullYear()} VitalsCare
     </p>
   </div>`;
 
@@ -172,13 +172,13 @@ export function appointmentEmailTemplate(opts: {
     { label: 'Booking ID', value: bookingId },
   ];
 
-  const text = `${heading}\n\n${intro}\n\nDoctor: ${doctorName}\nPatient: ${patientName}\nDate: ${date}\nTime: ${timeSlot}\nAmount: Rs. ${amount}\nBooking ID: ${bookingId}\n\n— VidhyaCare`;
+  const text = `${heading}\n\n${intro}\n\nDoctor: ${doctorName}\nPatient: ${patientName}\nDate: ${date}\nTime: ${timeSlot}\nAmount: Rs. ${amount}\nBooking ID: ${bookingId}\n\n— VitalsCare`;
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:32px;background:#f8fafc;border-radius:16px;">
     <div style="text-align:center;margin-bottom:24px;">
       <div style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:12px;background:#2563eb;color:#fff;font-size:24px;font-weight:800;">V</div>
-      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vidhya<span style="color:#2563eb;">Care</span></h1>
+      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vitals<span style="color:#2563eb;">Care</span></h1>
     </div>
     <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #e2e8f0;border-top:4px solid #2563eb;">
       <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a;">${heading}</h2>
@@ -186,7 +186,7 @@ export function appointmentEmailTemplate(opts: {
       <table style="width:100%;border-collapse:collapse;border-top:1px solid #e2e8f0;">${detailRows(rows)}</table>
     </div>
     <p style="margin:24px 0 0;font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;">
-      © ${new Date().getFullYear()} VidhyaCare
+      © ${new Date().getFullYear()} VitalsCare
     </p>
   </div>`;
 
@@ -214,25 +214,25 @@ export function subscriptionReceiptEmailTemplate(opts: {
     { label: 'Receipt No.', value: invoiceNo },
   ];
 
-  const text = `Payment Received\n\nHi ${patientName}, thank you for subscribing to VidhyaCare ${planName}.\n\nPlan: ${planName} (1 month)\nAmount paid: Rs. ${amount}\nValid from: ${startsOn}\nValid until: ${expiresOn}\nReceipt No.: ${invoiceNo}\n\n— VidhyaCare`;
+  const text = `Payment Received\n\nHi ${patientName}, thank you for subscribing to VitalsCare ${planName}.\n\nPlan: ${planName} (1 month)\nAmount paid: Rs. ${amount}\nValid from: ${startsOn}\nValid until: ${expiresOn}\nReceipt No.: ${invoiceNo}\n\n— VitalsCare`;
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:32px;background:#f8fafc;border-radius:16px;">
     <div style="text-align:center;margin-bottom:24px;">
       <div style="display:inline-block;width:48px;height:48px;line-height:48px;border-radius:12px;background:#2563eb;color:#fff;font-size:24px;font-weight:800;">V</div>
-      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vidhya<span style="color:#2563eb;">Care</span></h1>
+      <h1 style="margin:12px 0 0;font-size:20px;color:#0f172a;">Vitals<span style="color:#2563eb;">Care</span></h1>
     </div>
     <div style="background:#fff;border-radius:12px;padding:28px;border:1px solid #e2e8f0;border-top:4px solid #059669;">
       <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a;">Payment Received</h2>
-      <p style="margin:0 0 18px;font-size:14px;color:#475569;line-height:1.7;">Hi ${patientName}, thank you for subscribing to VidhyaCare <strong>${planName}</strong>. Your premium features are now active.</p>
+      <p style="margin:0 0 18px;font-size:14px;color:#475569;line-height:1.7;">Hi ${patientName}, thank you for subscribing to VitalsCare <strong>${planName}</strong>. Your premium features are now active.</p>
       <table style="width:100%;border-collapse:collapse;border-top:1px solid #e2e8f0;">${detailRows(rows)}</table>
     </div>
     <p style="margin:24px 0 0;font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;">
-      A tax receipt is attached / downloadable in the app.<br/>© ${new Date().getFullYear()} VidhyaCare
+      A tax receipt is attached / downloadable in the app.<br/>© ${new Date().getFullYear()} VitalsCare
     </p>
   </div>`;
 
-  return { subject: `Your VidhyaCare ${planName} receipt — ${invoiceNo}`, text, html };
+  return { subject: `Your VitalsCare ${planName} receipt — ${invoiceNo}`, text, html };
 }
 
 /**
@@ -258,4 +258,4 @@ export async function sendCodeEmail(params: { to: string; subject: string; text:
 }
 
 const CODE_EMAIL_FAILED =
-  'We could not send the email right now. Please try again in a few minutes or write to support@vidhyacare.in.';
+  'We could not send the email right now. Please try again in a few minutes or write to contact@vitalscare.in.';

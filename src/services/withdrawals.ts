@@ -165,7 +165,7 @@ async function failWithdrawal(
     await notifyDoctor(
       String(w.doctorId),
       'Withdrawal could not be completed',
-      `₹${toRupees(w.amount).toLocaleString('en-IN')} is back in your VidhyaCare wallet. Reason: ${reason}`
+      `₹${toRupees(w.amount).toLocaleString('en-IN')} is back in your VitalsCare wallet. Reason: ${reason}`
     );
   }
 }
